@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Special Invitation</title>
+  <meta name="description" content="Custom digital invitations with RSVP, maps, music and a live countdown, shared with every guest through one link.">
+  <meta name="theme-color" content="#FFF7F5">
+  <link rel="preload" as="image" href="assets/bg-veil.webp">
+  <meta property="og:title" content="Special Invitation">
+  <meta property="og:description" content="دعوات إلكترونية مصممة خصيصاً لك · Custom digital invitations">
+  <meta property="og:image" content="assets/og-image.jpg">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <!-- Set language + motion flags before first paint (avoids flashes) -->
+  <script>
+    (function () {
+      var d = document.documentElement, lang = "ar", seen = false;
+      try { lang = localStorage.getItem("si-lang") || "ar"; } catch (e) {}
+      try { seen = sessionStorage.getItem("si-intro") === "1"; } catch (e) {}
+      if (lang !== "ar" && lang !== "en") lang = "ar";
+      d.lang = lang; d.dir = lang === "ar" ? "rtl" : "ltr";
+      var rm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (seen || rm) d.classList.add("no-intro");
+      if (!rm) d.classList.add("js-motion");
+      /* Safety net: if animations never start, show everything */
+      setTimeout(function () { if (!window.SI_READY) { d.classList.remove("js-motion"); d.classList.add("no-intro"); } }, 10000);
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="nav.home">Home</a>
+
+  <!-- ============ INTRO: envelope opening ============ -->
+  <div class="intro" id="intro" aria-hidden="true">
+    <!-- Layers cut from the original logo (assets/intro). The last layer is the original logo itself. -->
+    <div class="intro-logo">
+      <img class="il il-back" src="assets/intro/back.png" alt="">
+      <img class="il il-flap-open" src="assets/intro/flap-open.png" alt="">
+      <div class="il-card-clip"><img class="il il-card" src="assets/intro/card.png" alt=""></div>
+      <img class="il il-front" src="assets/intro/front.png" alt="">
+      <img class="il il-flap-closed" src="assets/intro/flap-closed.png" alt="">
+      <img class="il il-bow" src="assets/intro/bow.png" alt="">
+      <img class="il il-text" src="assets/intro/text.png" alt="">
+      <img class="il il-final" src="assets/intro/final.jpg" alt="">
+    </div>
+    <p class="intro-skip" data-i18n="introSkip">اضغط للتخطي</p>
+  </div>
+
+  <!-- ============ PAGE TRANSITION CURTAIN ============ -->
+  <div class="curtain" aria-hidden="true">
+    <div class="curtain-edge"></div>
+    <div class="curtain-main">
+      <div class="curtain-mark">
+        <span class="dia"></span>
+        <span class="curtain-word">Special Invitation</span>
+        <span class="dia"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ NAVIGATION ============ -->
+  <header class="nav" id="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#/" aria-label="Special Invitation">
+        <img src="assets/logo-mark.png" alt="" width="40" height="43" class="brand-mark">
+        <span class="brand-word"><span>Special</span> <span>Invitation</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main">
+        <ul class="links" data-for="home">
+          <li><a href="#/" data-target="hero" data-i18n="nav.home">الرئيسية</a></li>
+          <li><a href="#/" data-target="included" data-i18n="nav.included">ما تحصل عليه</a></li>
+          <li><a href="#/designs" data-i18n="nav.designs">التصاميم</a></li>
+          <li><a href="#/" data-target="how" data-i18n="nav.how">كيف نعمل</a></li>
+          <li><a href="#/" data-target="qa-home" data-i18n="nav.qa">أسئلة شائعة</a></li>
+          <li><a href="#/" data-target="contact" data-i18n="nav.contact">تواصل</a></li>
+        </ul>
+        <ul class="links" data-for="designs" hidden>
+          <li><a href="#/" data-i18n="nav.home">الرئيسية</a></li>
+          <li><a href="#/designs" data-target="choose" data-i18n="nav.choose">اختر تصميمك</a></li>
+          <li><a href="#/designs" data-target="qa-designs" data-i18n="nav.qa">أسئلة شائعة</a></li>
+          <li><a href="#/designs" data-target="start" data-i18n="nav.start">لنبدأ</a></li>
+        </ul>
+        <span class="nav-indicator" aria-hidden="true"></span>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-solid btn-sm nav-cta" href="#/designs" data-for="home"><span data-i18n="nav.create">أنشئ دعوتك</span></a>
+        <button class="lang-toggle" type="button" data-i18n="langToggle" data-i18n-aria="langToggleLabel">EN</button>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">
+          <span class="menu-btn-label" data-i18n="menu">القائمة</span>
+          <span class="menu-btn-lines" aria-hidden="true"><i></i><i></i></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ MOBILE MENU: unfolding card ============ -->
+  <div class="menu" id="menu" hidden>
+    <div class="menu-paper" aria-hidden="true">
+      <div class="menu-half menu-top"></div>
+      <div class="menu-half menu-bottom"></div>
+    </div>
+    <div class="menu-content">
+      <button class="menu-close" type="button" data-i18n-aria="close"><span data-i18n="close">إغلاق</span><span class="x" aria-hidden="true"></span></button>
+      <img class="menu-logo" src="assets/logo.png" alt="Special Invitation" width="180" height="133">
+      <span class="orn" aria-hidden="true"></span>
+      <ul class="menu-links" data-for="home">
+        <li><a href="#/" data-target="hero" data-i18n="nav.home">الرئيسية</a></li>
+        <li><a href="#/" data-target="included" data-i18n="nav.included">ما تحصل عليه</a></li>
+        <li><a href="#/designs" data-i18n="nav.designs">التصاميم</a></li>
+        <li><a href="#/" data-target="how" data-i18n="nav.how">كيف نعمل</a></li>
+        <li><a href="#/" data-target="qa-home" data-i18n="nav.qa">أسئلة شائعة</a></li>
+        <li><a href="#/" data-target="contact" data-i18n="nav.contact">تواصل</a></li>
+      </ul>
+      <ul class="menu-links" data-for="designs" hidden>
+        <li><a href="#/" data-i18n="nav.home">الرئيسية</a></li>
+        <li><a href="#/designs" data-target="choose" data-i18n="nav.choose">اختر تصميمك</a></li>
+        <li><a href="#/designs" data-target="qa-designs" data-i18n="nav.qa">أسئلة شائعة</a></li>
+        <li><a href="#/designs" data-target="start" data-i18n="nav.start">لنبدأ</a></li>
+      </ul>
+      <div class="menu-foot">
+        <a class="btn btn-solid" href="#/designs" data-for="home"><span data-i18n="nav.create">أنشئ دعوتك</span></a>
+        <button class="lang-toggle lang-toggle-lg" type="button" data-i18n="langToggle" data-i18n-aria="langToggleLabel">EN</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="swap" id="main">
+    <!-- ======================= VIEW A — HOME ======================= -->
+    <main class="view" data-view="home">
+
+      <!-- HERO -->
+      <section class="hero" id="hero" data-section>
+        <!-- Full-bleed background photo: portrait crop on phones, landscape on laptops -->
+        <div class="hero-bg" aria-hidden="true">
+          <img src="assets/bg-veil.webp" alt="" fetchpriority="high">
+        </div>
+        <div class="petals" aria-hidden="true"></div>
+        <div class="wrap hero-grid">
+          <div class="hero-text">
+            <h1 class="hero-title" data-i18n-html="hero.title" data-split></h1>
+            <p class="hero-sub" data-i18n="hero.subtitle" data-reveal></p>
+            <div class="hero-btns" data-reveal>
+              <a class="btn btn-solid" href="#/designs"><span data-i18n="hero.btnDesigns"></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+              <a class="btn btn-line" data-wa="general" target="_blank" rel="noopener"><span data-i18n="hero.btnOrder"></span></a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- "What's included" area: two parts, one after the other -->
+      <section class="inc-area" id="included" data-section>
+
+        <!-- a) What makes us different (compact) -->
+        <div class="why">
+          <div class="wrap">
+            <header class="sec-head center why-head">
+              <span class="kicker" aria-hidden="true">01</span>
+              <h2 class="h2 why-title" data-i18n="whyTitle" data-split></h2>
+              <span class="orn" aria-hidden="true"></span>
+            </header>
+            <ul class="why-grid" id="whyList"></ul>
+          </div>
+        </div>
+
+        <!-- b) What's included (original design) -->
+        <div class="included">
+          <div class="wrap">
+            <div class="inc-card">
+              <span class="corner c1" aria-hidden="true"></span><span class="corner c2" aria-hidden="true"></span>
+              <span class="corner c3" aria-hidden="true"></span><span class="corner c4" aria-hidden="true"></span>
+              <header class="sec-head center">
+                <span class="kicker" aria-hidden="true">02</span>
+                <h2 class="h2" data-i18n="includedTitle" data-split></h2>
+                <span class="orn orn-light" aria-hidden="true"></span>
+              </header>
+              <ul class="inc-list" id="incList"></ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- HOW IT WORKS -->
+      <section class="how" id="how" data-section>
+        <div class="wrap">
+          <header class="sec-head how-head">
+            <span class="kicker" aria-hidden="true">03</span>
+            <h2 class="h2" data-i18n="howTitle" data-split></h2>
+          </header>
+          <div class="steps-wrap">
+            <span class="steps-line" aria-hidden="true"><i></i></span>
+            <ol class="steps" id="stepsList"></ol>
+          </div>
+          <div class="delivery" data-reveal>
+            <h3 class="delivery-title" data-i18n="deliveryTitle"></h3>
+            <dl class="delivery-list" id="deliveryList"></dl>
+          </div>
+        </div>
+      </section>
+
+      <!-- Q&A (home) -->
+      <section class="faq" id="qa-home" data-section>
+        <div class="wrap faq-grid">
+          <header class="sec-head faq-head">
+            <span class="kicker" aria-hidden="true">04</span>
+            <h2 class="h2" data-i18n="faqTitle" data-split></h2>
+            <span class="orn" aria-hidden="true"></span>
+            <div class="faq-photo" data-reveal><img src="assets/photo1.webp" alt="" width="900" height="1200" loading="lazy" decoding="async"></div>
+          </header>
+          <div class="faq-list" data-faq></div>
+        </div>
+      </section>
+
+      <!-- CLOSING / CONTACT -->
+      <section class="closing" id="contact" data-section>
+        <div class="wrap closing-inner">
+          <span class="orn orn-wide" aria-hidden="true"></span>
+          <h2 class="closing-title" data-i18n-html="closing.title" data-split></h2>
+          <p class="closing-text" data-i18n="closing.text" data-reveal></p>
+          <div class="contact" data-reveal>
+            <h3 class="contact-title" data-i18n="closing.contactTitle"></h3>
+            <ul class="contact-list" data-contacts="full"></ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ======================= VIEW B — DESIGNS ======================= -->
+    <main class="view" data-view="designs" hidden>
+
+      <section class="choose" id="choose" data-section>
+        <div class="wrap">
+          <header class="choose-head">
+            <h1 class="h1" data-i18n="designs.title" data-split></h1>
+            <p class="choose-desc" data-i18n="designs.description" data-reveal></p>
+          </header>
+          <div class="chips" id="chips" role="group" data-reveal></div>
+          <div class="grid" id="designGrid"></div>
+        </div>
+      </section>
+
+      <!-- Q&A + how the invitation reaches the guests (one nav link) -->
+      <section id="qa-designs" data-section>
+        <div class="faq">
+          <div class="wrap faq-grid">
+            <header class="sec-head faq-head">
+              <h2 class="h2" data-i18n="faqTitle" data-split></h2>
+              <span class="orn" aria-hidden="true"></span>
+              <div class="faq-photo" data-reveal><img src="assets/photo1.webp" alt="" width="900" height="1200" loading="lazy" decoding="async"></div>
+            </header>
+            <div class="faq-list" data-faq></div>
+          </div>
+        </div>
+
+        <div class="start">
+          <div class="wrap">
+            <header class="sec-head center">
+              <h2 class="h2" data-i18n="start.title" data-split></h2>
+              <span class="orn" aria-hidden="true"></span>
+            </header>
+            <div class="start-grid">
+              <article class="start-main" data-reveal>
+                <svg class="start-ico" viewBox="0 0 64 64" aria-hidden="true"><path d="M27 37a9 9 0 0 0 13 0l8-8a9 9 0 0 0-13-13l-3 3"/><path d="M37 27a9 9 0 0 0-13 0l-8 8a9 9 0 0 0 13 13l3-3"/></svg>
+                <h3 data-i18n="start.mainTitle"></h3>
+                <p data-i18n="start.mainText"></p>
+              </article>
+              <article class="start-opt" data-reveal>
+                <svg class="start-ico" viewBox="0 0 64 64" aria-hidden="true"><rect x="14" y="14" width="14" height="14" rx="1"/><rect x="36" y="14" width="14" height="14" rx="1"/><rect x="14" y="36" width="14" height="14" rx="1"/><path d="M36 36h5v5h-5zM45 45h5v5h-5zM45 36h5M36 50h5"/></svg>
+                <h3 data-i18n="start.optTitle"></h3>
+                <p data-i18n="start.optText"></p>
+              </article>
+            </div>
+            <div class="start-cta" data-reveal>
+              <p class="start-note" data-i18n="start.note"></p>
+              <a class="btn btn-solid btn-lg" data-wa="general" target="_blank" rel="noopener">
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" data-icon="whatsapp"></svg>
+                <span data-i18n="start.btn"></span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LET'S GET STARTED: same as the contact section on Home -->
+      <section class="closing" id="start" data-section>
+        <div class="wrap closing-inner">
+          <span class="orn orn-wide" aria-hidden="true"></span>
+          <h2 class="closing-title" data-i18n-html="closing.title" data-split></h2>
+          <p class="closing-text" data-i18n="closing.text" data-reveal></p>
+          <div class="contact" data-reveal>
+            <h3 class="contact-title" data-i18n="closing.contactTitle"></h3>
+            <ul class="contact-list" data-contacts="full"></ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============ FOOTER (both views) ============ -->
+    <footer class="footer">
+      <div class="wrap footer-inner">
+        <img src="assets/logo.png" alt="Special Invitation" width="150" height="111" class="footer-logo" loading="lazy">
+        <ul class="contact-list contact-list-sm" data-contacts="icons"></ul>
+        <p class="copy">© <span id="year"></span> Special Invitation · <span data-i18n="footer.rights"></span></p>
+      </div>
+    </footer>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/designs.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
