@@ -21,7 +21,7 @@ window.SI_DESIGNS = [
   
   {
     id: "ivory-promise",
-    name: { ar: "قصة حب", en: "love Story" },
+    name: { ar: "قصة حب", en: "Love Story" },
     occasion: { ar: "عرس", en: "Wedding" },
     preview: "assets/designs/ivoryPromise.webp",
     url: "https://invitation888.github.io/Bashir-Nada/"
@@ -49,14 +49,6 @@ window.SI_DESIGNS = [
     occasion: { ar: "كشف جنس المولود", en: "Gender Reveal" },
     preview: "assets/designs/genderReveal.webp",
     url: "https://christiansayegh7-hue.github.io/genderReveal/"
-  },
-
-  {
-    id: "my-date",
-    name: { ar: "إلى حبيبتي", en: "Dear Sweetheart" },
-    occasion: { ar: "موعد رومانسي", en: "Date" },
-    preview: "assets/designs/myDate.webp",
-    url: "https://invitation888.github.io/MyDate/"
   }
   
 ];

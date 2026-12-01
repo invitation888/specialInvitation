@@ -17,6 +17,7 @@ window.SI_I18N = {
     menu: "القائمة",
     close: "إغلاق",
     introSkip: "اضغط للتخطي",
+    skip: "انتقل إلى المحتوى",
 
     nav: {
       home: "الرئيسية",
@@ -41,7 +42,7 @@ window.SI_I18N = {
     why: [
       { title: "تعديلات بلا حدود", text: "نعدّل دعوتك حتى ترضى عنها تماماً، بلا عدد محدد للتعديلات." },
       { title: "تسليم سريع", text: "دعوتك جاهزة خلال أيام قليلة، ومع الخيار المستعجل خلال يومين." },
-      { title: "أي مناسبة", text: "عرس، خطوبة، عيد ميلاد، أو أي مناسبة تريد الاحتفال بها." },
+      { title: "أي مناسبة", text: "عرس، خطوبة، تخرّج، أو أي مناسبة تريد الاحتفال بها." },
       { title: "فكرتك تصبح حقيقة", text: "صورك، أغنيتك المفضلة، ألوانك… أي فكرة في بالك نحوّلها إلى دعوة." },
       { title: "معك حتى يوم المناسبة", text: "نبقى متاحين لأي تعديل حتى آخر لحظة." }
     ],
@@ -58,7 +59,7 @@ window.SI_I18N = {
 
     howTitle: "من الفكرة إلى دعوتك في 3 خطوات",
     steps: [
-      { title: "اختر وراسلنا", text: "إذا أعجبك أحد التصاميم، اضغط «اطلب هذا التصميم» تحته وستصلنا رسالتك على واتساب. وإذا كنت تريد شيئاً مختلفاً، اضغط «اطلب تصميماً خاصاً» أو راسلنا مباشرة على واتساب." },
+      { title: "اختر وراسلنا", text: "اختر تصميماً يعجبك أو اطلب تصميماً جديداً، وراسلنا على واتساب." },
       { title: "شاركنا التفاصيل", text: "نرسل لك استبياناً قصيراً تكتب فيه تفاصيل مناسبتك وما تحبه في التصميم." },
       { title: "استلم دعوتك", text: "تصلك النسخة الأولى، نعدّلها حتى تصبح كما تريد، ثم تشاركها مع ضيوفك." }
     ],
@@ -114,6 +115,7 @@ window.SI_I18N = {
     wa: {
       order: "مرحباً، أرغب بطلب تصميم {name}",
       custom: "مرحباً، أرغب بتصميم دعوة خاصة",
+      invite: "مرحباً، أرغب بطلب دعوة",
       general: "مرحباً، عندي استفسار عن الدعوات"
     }
   },
@@ -128,6 +130,7 @@ window.SI_I18N = {
     menu: "Menu",
     close: "Close",
     introSkip: "Tap to skip",
+    skip: "Skip to content",
 
     nav: {
       home: "Home",
@@ -152,7 +155,7 @@ window.SI_I18N = {
     why: [
       { title: "Unlimited revisions", text: "We keep refining until you love it, with no limit on changes." },
       { title: "Fast delivery", text: "Ready in just a few days, or in 2 days with express delivery." },
-      { title: "Any occasion", text: "Weddings, engagements, birthdays, whatever you're celebrating." },
+      { title: "Any occasion", text: "Weddings, engagements, graduations, whatever you're celebrating." },
       { title: "Your idea, brought to life", text: "Your photos, your song, your colors. If you can imagine it, we can design it." },
       { title: "With you until the big day", text: "We're here for any update, right up to the day." }
     ],
@@ -169,7 +172,7 @@ window.SI_I18N = {
 
     howTitle: "From idea to invitation in 3 steps",
     steps: [
-      { title: "Choose & message us", text: "If you love one of our designs, tap \"Order this design\" under it and your message reaches us on WhatsApp. If you'd like something different, tap \"Request a custom design\" or simply message us on WhatsApp." },
+      { title: "Choose & message us", text: "Pick a design you love, or ask for a new one, and message us on WhatsApp." },
       { title: "Share your details", text: "We'll send a short questionnaire for your event details and style preferences." },
       { title: "Get your invitation", text: "Review the first version, we refine it until it's perfect, then share it with your guests." }
     ],
@@ -225,6 +228,7 @@ window.SI_I18N = {
     wa: {
       order: "Hi, I'd like to order the {name} design",
       custom: "Hi, I'd like a custom invitation design",
+      invite: "Hi, I'd like to order an invitation",
       general: "Hi, I have a question about invitations"
     }
   }

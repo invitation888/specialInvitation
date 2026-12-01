@@ -71,7 +71,7 @@
     var msg;
     if (kind === "order") {
       var d = DESIGNS.filter(function (x) { return x.id === designId; })[0];
-      msg = t("wa.order").replace("{name}", d ? d.name[lang] : "");
+      msg = t("wa.order").replace("{name}", d ? d.name[lang] : "").replace("the The ", "the ");
     } else {
       msg = t("wa." + kind) || t("wa.general");
     }
@@ -156,7 +156,7 @@
         if (it.key !== "email") { a.target = "_blank"; a.rel = "noopener"; }
         a.setAttribute("data-i18n-aria", "contact." + it.key);
         a.innerHTML = svg("ico", "0 0 24 24", ICONS[it.key]) +
-          (full ? '<span data-i18n="contact.' + it.key + '"></span><span class="c-val">' + it.val + "</span>" : "");
+          (full ? '<span data-i18n="contact.' + it.key + '"></span><span class="c-val">' + it.val.replace(/(.)@/, "$1<wbr>@") + "</span>" : "");
         li.appendChild(a);
         ul.appendChild(li);
       });
@@ -602,12 +602,14 @@
     });
   }
 
-  /* ---------------- Intro: the original logo comes to life (6 s) ----------------
+  /* ---------------- Intro: the original logo comes to life ----------------
+     The times below are for the 6 s timeline; INTRO_SPEED plays it faster (about 3.5 s in total).
      0.0-1.5  closed envelope (flap folded down)
      1.5-3.5  flap opens, the card slides up
      3.5-5.5  "SPECIAL INVITATION" types in, letter by letter
      5.5-6.0  the original logo image itself, held still
      Layer measurements come from the original logo (assets/intro). */
+  var INTRO_SPEED = 1.8;
   var INTRO = {
     foldY: "45.412%",                 // fold line of the flap
     cardShift: 32.706,                 // card starts this far down (in % of the image height)
@@ -646,8 +648,9 @@
       G.set(".il-flap-closed", { transformOrigin: "50% " + INTRO.foldY });
       G.set(".il-card", { yPercent: INTRO.cardShift });
       tl = G.timeline({
-        onComplete: function () { G.to(intro, { opacity: 0, duration: .6, ease: "power2.out", onComplete: finish }); }
+        onComplete: function () { G.to(intro, { opacity: 0, duration: .4, ease: "power2.out", onComplete: finish }); }
       });
+      tl.timeScale(INTRO_SPEED);
       tl.to(".intro-logo", { opacity: 1, duration: .3, ease: "none" }, 0)
         .from(".intro-skip", { opacity: 0, duration: .4 }, .3)
         .to(".il-flap-closed", { scaleY: 0, duration: .45, ease: "power2.in" }, 1.5)

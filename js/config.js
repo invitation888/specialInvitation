@@ -11,7 +11,7 @@ window.SI_CONFIG = {
   telegram: "https://t.me/ChristianSay",
 
   // Email address (shown as a mailto: link)
-  email: "speciadigital.invitation@gmail.com",
+  email: "specialdigital.invitaion@gmail.com",
 
   // Brand name (used in the footer and page title)
   brand: "Special Invitation"
